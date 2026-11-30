@@ -25,6 +25,7 @@ type Options struct {
 
 // New returns a gin engine with all routes registered.
 func New(svc *app.Service, opts Options) *gin.Engine {
+	apierror.UseJSONFieldNames() // process-wide validator setting for all handlers
 	r := gin.New()
 	r.HandleMethodNotAllowed = true // 405 instead of 404 for a known path
 	r.RedirectTrailingSlash = false // /tasks/ is a 404, not a redirect
