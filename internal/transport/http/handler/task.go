@@ -19,7 +19,6 @@ type Task struct {
 
 // NewTask returns a Task handler.
 func NewTask(svc *app.Service) *Task {
-	apierror.UseJSONFieldNames()
 	return &Task{svc: svc}
 }
 

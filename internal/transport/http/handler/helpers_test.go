@@ -22,7 +22,11 @@ import (
 // t0 has sub-millisecond precision to verify truncation to milliseconds.
 var t0 = time.Date(2026, 11, 21, 8, 0, 0, 123456789, time.UTC)
 
-func init() { gin.SetMode(gin.TestMode) }
+// These tests mount handlers without router.New, so apply its global setup here.
+func init() {
+	gin.SetMode(gin.TestMode)
+	apierror.UseJSONFieldNames()
+}
 
 func newServer(t *testing.T) http.Handler {
 	t.Helper()
