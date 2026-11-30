@@ -17,8 +17,7 @@ type Task struct {
 	svc *app.Service
 }
 
-// NewTask returns a Task handler. Binding errors report JSON field names only
-// after apierror.UseJSONFieldNames has been called (router.New does).
+// NewTask returns a Task handler.
 func NewTask(svc *app.Service) *Task {
 	return &Task{svc: svc}
 }
